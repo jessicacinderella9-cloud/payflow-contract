@@ -103,6 +103,13 @@ fn every_address_argument_refuses_the_zero_address() {
         );
         assert!(
             matches!(
+                c.try_set_plan_fee_bps(&zero, &0u64, &Some(50u32)),
+                Err(Ok(Error::InvalidAddress))
+            ),
+            "set_plan_fee_bps accepted a zero `merchant` ({strkey})"
+        );
+        assert!(
+            matches!(
                 c.try_delete_plan(&zero, &0u64),
                 Err(Ok(Error::InvalidAddress))
             ),
@@ -114,6 +121,13 @@ fn every_address_argument_refuses_the_zero_address() {
                 Err(Ok(Error::InvalidAddress))
             ),
             "set_plan_active accepted a zero `merchant` ({strkey})"
+        );
+        assert!(
+            matches!(
+                c.try_soft_delete_plan(&zero, &0u64, &String::from_str(&env, "")),
+                Err(Ok(Error::InvalidAddress))
+            ),
+            "soft_delete_plan accepted a zero `merchant` ({strkey})"
         );
         assert!(
             matches!(
